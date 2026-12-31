@@ -3,9 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Book a professional appointment quickly and securely with BrightBook.">
+    <title>BrightBook Appointment Booking</title>
+    <link rel="stylesheet" href="./asset/css/booking.css">
 </head>
 <body>
-    
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="nav container" aria-label="Primary navigation">
+            <a class="brand" href="#main-content" aria-label="BrightBook home">
+                <span class="brand-mark" aria-hidden="true">B</span>
+                <span>BrightBook</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+                <span class="sr-only">Toggle navigation</span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <div class="nav-links" id="nav-links">
+                <a href="#services">Services</a>
+                <a href="#booking">Book</a>
+                <a href="#appointments">My appointments</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Simple. Fast. Reliable.</p>
+                    <h1>Your time, beautifully organised.</h1>
+                    <p>Choose a service, select an available time, and confirm your appointment in minutes.</p>
+                    <a class="button button-primary" href="#booking">Book an appointment</a>
+                </div>
+                <div class="hero-card" aria-label="Booking summary">
+                    <div class="hero-card-icon" aria-hidden="true">✓</div>
+                    <div>
+                        <strong>Appointments made easy</strong>
+                        <span>No phone calls, no waiting</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="services" aria-labelledby="services-title">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Our services</p>
+                        <h2 id="services-title">What can we help you with?</h2>
+                    </div>
+                </div>
+                <div class="services-grid" id="services-grid" aria-live="polite">
+                    <p>Loading services...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section booking-section" id="booking" aria-labelledby="booking-title">
+            <div class="container booking-layout">
+                <div class="booking-intro">
+                    <p class="eyebrow">Schedule online</p>
+                    <h2 id="booking-title">Make a booking</h2>
+                    <p>Complete the form and your appointment will be saved immediately.</p>
+                    <div class="booking-detail">
+                        <span aria-hidden="true">◷</span>
+                        <div>
+                            <strong>Flexible scheduling</strong>
+                            <p>Available Monday to Friday</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="booking-form" id="booking-form" novalidate>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="customer-name">Full name</label>
+                            <input id="customer-name" name="customerName" type="text" autocomplete="name" maxlength="80" required>
+                            <span class="field-error" id="customer-name-error"></span>
+                        </div>
+                        <div class="field">
+                            <label for="customer-email">Email address</label>
+                            <input id="customer-email" name="customerEmail" type="email" autocomplete="email" maxlength="120" required>
+                            <span class="field-error" id="customer-email-error"></span>
+                        </div>
+                        <div class="field">
+                            <label for="customer-phone">Phone number</label>
+                            <input id="customer-phone" name="customerPhone" type="tel" autocomplete="tel" maxlength="20" required>
+                            <span class="field-error" id="customer-phone-error"></span>
+                        </div>
+                        <div class="field">
+                            <label for="service">Service</label>
+                            <select id="service" name="serviceId" required>
+                                <option value="">Select a service</option>
+                            </select>
+                            <span class="field-error" id="service-error"></span>
+                        </div>
+                        <div class="field">
+                            <label for="appointment-date">Date</label>
+                            <input id="appointment-date" name="appointmentDate" type="date" required>
+                            <span class="field-error" id="appointment-date-error"></span>
+                        </div>
+                        <div class="field">
+                            <label for="appointment-time">Time</label>
+                            <select id="appointment-time" name="appointmentTime" required>
+                                <option value="">Select a date first</option>
+                            </select>
+                            <span class="field-error" id="appointment-time-error"></span>
+                        </div>
+                    </div>
+                    <div class="field field-full">
+                        <label for="notes">Notes <span>(optional)</span></label>
+                        <textarea id="notes" name="notes" maxlength="500" rows="4" placeholder="Anything we should know?"></textarea>
+                        <span class="field-error" id="notes-error"></span>
+                    </div>
+                    <button class="button button-primary form-button" type="submit">Confirm appointment</button>
+                    <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+
+        <section class="section" id="appointments" aria-labelledby="appointments-title">
+            <div class="container">
+                <div class="section-heading appointments-heading">
+                    <div>
+                        <p class="eyebrow">Upcoming</p>
+                        <h2 id="appointments-title">My appointments</h2>
+                    </div>
+                    <button class="button button-secondary" id="refresh-appointments" type="button">Refresh</button>
+                </div>
+                <div class="appointments-list" id="appointments-list" aria-live="polite">
+                    <p>Loading appointments...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a class="brand footer-brand" href="#main-content">
+                <span class="brand-mark" aria-hidden="true">B</span>
+                <span>BrightBook</span>
+            </a>
+            <p>&copy; <span id="current-year"></span> BrightBook. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./asset/js/app.js" defer></script>
 </body>
 </html>
