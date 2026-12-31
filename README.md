@@ -103,14 +103,23 @@ npm start
 
 ## Deployment
 
-1. Use Node.js 22.5 or newer on the host.
-2. Copy the project and run `cd backend && npm install --omit=dev`.
-3. Set a persistent `DB_PATH` outside a temporary build directory.
-4. Set `PORT` to the host platform's assigned port.
-5. Run `npm start`.
-6. Protect the service with HTTPS and configure authentication for administrative operations when deploying beyond the local prototype.
+### Deploy on Render
 
-For static hosting, the Express server can serve both the API and [frontend/index.html](/C:/Users/alber/Desktop/github/MyProject/frontend/index.html).
+The repository includes [render.yaml](./render.yaml), which configures Render to build and run the Express app, serve the frontend and API together, check `/api/health`, and store SQLite data on a persistent disk.
+
+1. Push the project to a GitHub repository.
+2. In Render, select **New +** → **Blueprint**, and connect that repository.
+3. Review the `brightbook` web service and approve creation.
+4. Wait for the first deploy to finish, then open the service URL. The site and API are served from that same URL.
+5. Confirm the health check at `<your-render-url>/api/health`.
+
+The Blueprint uses a **Starter** web service and a 1 GB persistent disk mounted at `/var/data`. Render persistent disks require a paid service plan; do not downgrade to an ephemeral filesystem if bookings must survive deploys and restarts. The database location is configured with `DB_PATH`, and Render supplies the `PORT` value.
+
+Render reads the Node.js engine requirement from `backend/package.json` (Node.js 22.5 or newer). Build and start commands are `npm ci` and `npm start`, run from `backend/`.
+
+### Deployment security limitation
+
+Before using real customer data, add authentication and authorization: the current bookings API exposes customer details and allows cancellation without proving ownership. The current security controls are suitable for a capstone demo, not a public production booking service.
 
 ## Functional and non-functional requirements
 
